@@ -1,8 +1,0 @@
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "id.koyami.app",
-    "sha256_cert_fingerprints": ["AF:58:48:CF:C4:BB:5C:1C:ED:D2:0F:CC:5E:02:A7:7B:61:8A:E1:5E:3F:7C:EB:20:F4:D6:2E:CD:EC:D4:22:7E"]
-  }
-}]
