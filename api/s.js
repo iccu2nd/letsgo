@@ -1,6 +1,6 @@
 // Halaman tautan bagikan: koyami.web.id/s/<id>
 const API = process.env.API_BASE_URL || 'https://koyami12.up.railway.app/'
-const APK_URL = 'https://github.com/rezoraid/koyami-updates/releases/latest'
+const APK_URL = 'https://github.com/rezoraid/koyami-updates/releases/latest/download/koyami.apk'
 const ID = /^[a-z0-9_-]{2,20}:[^\s/\\?#]{1,300}$/i
 
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
@@ -19,23 +19,30 @@ function page(id, title, cover) {
 <meta property="og:description" content="Baca di Koyami">
 ${image ? `<meta property="og:image" content="${esc(image)}">` : ''}
 <style>
+@font-face{font-family:KoyamiPoppins;src:url(/fonts/koyami.ttf) format('truetype');font-weight:100 900;font-display:swap}
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;display:grid;place-items:center;background:#000;color:#ededef;font-family:system-ui,sans-serif;text-align:center}
+body{min-height:100vh;display:grid;place-items:center;background:#000;color:#ededef;font-family:KoyamiPoppins,system-ui,sans-serif;text-align:center}
 main{width:100%;max-width:360px;padding:32px 24px}
-img{display:block;width:200px;max-width:100%;margin:0 auto;border-radius:16px}
-h1{font-size:20px;line-height:1.35;margin:18px 0 24px;overflow-wrap:anywhere}
-a{display:block;border-radius:99px;padding:13px;margin-top:10px;text-decoration:none;font-weight:700;color:#ededef;border:1px solid #2a2a2a}
+img{display:block;width:190px;max-width:100%;aspect-ratio:3/4;object-fit:cover;margin:0 auto 20px;border-radius:16px;border:1px solid #262628}
+h1{font-size:19px;line-height:1.4;overflow-wrap:anywhere}
+p{margin-top:4px;color:#9a9a9f;font-size:13px}
+.actions{display:grid;gap:10px;margin-top:24px}
+a{display:block;border-radius:99px;padding:13px;text-decoration:none;font-size:15px;font-weight:700;color:#ededef;border:1px solid #2a2a2a}
 a.main{background:#ededef;color:#000;border-color:#ededef}
-a.home{border:0;color:#9a9a9f;font-weight:400}
+a.get{background:#25d366;color:#000;border-color:#25d366}
+a.home{border:0;padding:6px;color:#9a9a9f;font-size:13px;font-weight:400}
 </style>
 </head>
 <body>
 <main>
 ${image ? `<img src="${esc(image)}" alt="" onerror="this.remove()">` : ''}
 <h1>${esc(title)}</h1>
+<p>Baca di Koyami</p>
+<div class="actions">
 <a class="main" id="open" href="${esc(app)}">Buka di Koyami</a>
-<a href="${APK_URL}">Download aplikasi</a>
+<a class="get" href="${APK_URL}">Unduh APK</a>
 <a class="home" href="/">Kunjungi beranda web</a>
+</div>
 </main>
 <script>
 if (/Android/i.test(navigator.userAgent)) {

@@ -1,6 +1,6 @@
 // Halaman tautan profil: koyami.web.id/u/<id>
 const API = process.env.API_BASE_URL || 'https://koyami12.up.railway.app/'
-const APK_URL = 'https://github.com/rezoraid/koyami-updates/releases/latest'
+const APK_URL = 'https://github.com/rezoraid/koyami-updates/releases/latest/download/koyami.apk'
 const ID = /^[1-9]\d{0,14}$/
 
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`)
@@ -23,8 +23,9 @@ function page(id, user) {
 <meta property="og:description" content="${esc(desc)}">
 ${avatar ? `<meta property="og:image" content="${esc(avatar)}">` : ''}
 <style>
+@font-face{font-family:KoyamiPoppins;src:url(/fonts/koyami.ttf) format('truetype');font-weight:100 900;font-display:swap}
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;display:grid;place-items:center;background:#000;color:#ededef;font-family:system-ui,sans-serif;text-align:center}
+body{min-height:100vh;display:grid;place-items:center;background:#000;color:#ededef;font-family:KoyamiPoppins,system-ui,sans-serif;text-align:center}
 main{width:100%;max-width:360px;padding:32px 24px}
 .ava{position:relative;width:112px;height:112px;margin:0 auto;border-radius:50%;background:#1c1c1e;display:grid;place-items:center;font-size:40px;font-weight:700;overflow:hidden}
 .ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -37,10 +38,11 @@ h1{font-size:22px;line-height:1.3;margin-top:16px;overflow-wrap:anywhere}
 .stats div{flex:1}
 .stats b{display:block;font-size:16px}
 .stats small{color:#9a9a9f;font-size:12px}
-.actions{margin-top:24px}
-a{display:block;border-radius:99px;padding:13px;margin-top:10px;text-decoration:none;font-weight:700;color:#ededef;border:1px solid #2a2a2a}
+.actions{display:grid;gap:10px;margin-top:24px}
+a{display:block;border-radius:99px;padding:13px;text-decoration:none;font-size:15px;font-weight:700;color:#ededef;border:1px solid #2a2a2a}
 a.main{background:#ededef;color:#000;border-color:#ededef}
-a.home{border:0;color:#9a9a9f;font-weight:400}
+a.get{background:#25d366;color:#000;border-color:#25d366}
+a.home{border:0;padding:6px;color:#9a9a9f;font-size:13px;font-weight:400}
 </style>
 </head>
 <body>
@@ -52,7 +54,7 @@ ${user?.locked ? '<p class="bio">Akun ini privat</p>' : user?.bio ? `<p class="b
 ${user && !user.locked ? `<div class="stats"><div><b>${num(user.xp)}</b><small>XP</small></div><div><b>${num(user.commentCount)}</b><small>Komentar</small></div></div>` : ''}
 <div class="actions">
 <a class="main" id="open" href="https://${app}">Buka di Koyami</a>
-<a href="${APK_URL}">Download aplikasi</a>
+<a class="get" href="${APK_URL}">Unduh APK</a>
 <a class="home" href="/">Kunjungi beranda web</a>
 </div>
 </main>
